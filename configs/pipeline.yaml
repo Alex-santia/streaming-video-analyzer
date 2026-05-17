@@ -1,0 +1,46 @@
+pipeline:
+  name: surveillance-main
+  max_streams: 4
+  frame_buffer_size: 60
+  adaptive_fps: true
+  min_fps: 2
+  max_fps: 30
+  motion_threshold: 0.15
+
+models:
+  detection:
+    name: yolov11x
+    confidence: 0.45
+    iou_threshold: 0.5
+    device: cuda:0
+  transcription:
+    name: whisper-large-v3
+    language: auto
+    beam_size: 3
+    device: cuda:0
+  vision_language:
+    name: Qwen2.5-VL-72B
+    dtype: fp8
+    max_tokens: 256
+    temperature: 0.1
+    device: cuda:0
+
+alerts:
+  webhook:
+    - type: telegram
+      target: "-1003997477162"
+    - type: discord
+      target: "https://discord.com/api/webhooks/..."
+  rules:
+    - name: unauthorized_access
+      condition: person_in_restricted_zone
+      action: notify + record
+    - name: audio_alert_keyword
+      condition: keyword_match(["help", "emergency", "intruder"])
+      action: notify + record
+
+logging:
+  level: INFO
+  save_frames: true
+  frame_archive_days: 7
+  metrics_port: 9100
