@@ -1,10 +1,10 @@
 # Streaming Video Analyzer
 
-Real-time multi-model video understanding pipeline — frame extraction, audio transcription, visual reasoning, and alerting. Dioptimalkan untuk deployment 24/7 dengan multiple large models di GPU tunggal.
+Real-time multi-model video understanding pipeline — frame extraction, audio transcription, visual reasoning, and alerting. Optimized for 24/7 deployment with multiple large models on a single GPU.
 
 ## Overview
 
-System ini memproses live video streams secara real-time dengan pipeline bertahap:
+The system processes live video streams in real-time through a staged pipeline:
 
 1. **Frame extraction** — OpenCV + adaptive frame sampling
 2. **Object detection** — YOLOv11 + ViT tracking
